@@ -1,0 +1,19 @@
+{
+  "name": "Lumen Island",
+  "short_name": "Lumen",
+  "description": "Un jeu cozy fantasy contemplatif sans chrono ni pression.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#171c3a",
+  "theme_color": "#171c3a",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
