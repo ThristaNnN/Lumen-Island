@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#171c3a">
+    <meta name="description" content="Fusionne des objets enchantés et restaure une île cozy fantasy, sans chrono ni pression.">
+    <meta name="color-scheme" content="dark">
+    <title>Lumen Island</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Un refuge à restaurer</p>
+          <h1>Lumen Island</h1>
+        </div>
+        <button id="undo-button" class="undo-button" type="button" aria-label="Annuler la dernière action" title="Annuler" disabled>
+          <span aria-hidden="true">↶</span>
+        </button>
+      </header>
+
+      <section class="spirit-card" aria-label="Demande de Lumi">
+        <div class="spirit-avatar" aria-hidden="true">✧</div>
+        <div>
+          <h2>Lumi, l’esprit de la clairière</h2>
+          <p id="quest-text">« Apporte-moi une lanterne pour réveiller la clairière. »</p>
+        </div>
+      </section>
+
+      <section id="clearing" class="clearing" aria-labelledby="clearing-status">
+        <svg id="clearing-scene" class="clearing-scene" viewBox="0 0 320 180" role="img" aria-label="Une clairière endormie sous un ciel étoilé">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#25264d"/>
+              <stop offset="1" stop-color="#615476"/>
+            </linearGradient>
+            <radialGradient id="moon-glow">
+              <stop offset="0" stop-color="#fff4c7" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#fff4c7" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="320" height="180" fill="url(#sky)"/>
+          <circle cx="258" cy="42" r="42" fill="url(#moon-glow)"/>
+          <circle cx="258" cy="42" r="18" fill="#fff4c7"/>
+          <g fill="#fff8dc" opacity=".75">
+            <circle cx="42" cy="32" r="1.5"/>
+            <circle cx="92" cy="52" r="1"/>
+            <circle cx="142" cy="25" r="1.5"/>
+            <circle cx="198" cy="58" r="1"/>
+            <circle cx="292" cy="82" r="1.5"/>
+          </g>
+          <path d="M0 122 Q58 72 126 120 T320 104 V180 H0Z" fill="#303b5b"/>
+          <path d="M0 142 Q80 102 162 140 T320 128 V180 H0Z" fill="#24534f"/>
+          <g class="sleeping">
+            <path d="M72 142 L78 92 L86 142Z" fill="#493c4f"/>
+            <circle cx="80" cy="88" r="30" fill="#3d5a61"/>
+            <circle cx="58" cy="102" r="20" fill="#3d5a61"/>
+            <circle cx="102" cy="103" r="22" fill="#3d5a61"/>
+            <path d="M212 143 Q210 112 236 105 Q262 114 258 143Z" fill="#3b4657"/>
+            <rect x="225" y="124" width="18" height="19" rx="3" fill="#171c3a"/>
+          </g>
+          <g class="restore-magic">
+            <circle cx="80" cy="88" r="30" fill="#5f9f7d" opacity=".72"/>
+            <circle cx="58" cy="102" r="20" fill="#72b78e" opacity=".72"/>
+            <circle cx="102" cy="103" r="22" fill="#72b78e" opacity=".72"/>
+            <path d="M212 143 Q210 112 236 105 Q262 114 258 143Z" fill="#d59b78"/>
+            <rect x="225" y="124" width="18" height="19" rx="3" fill="#ffdf8e"/>
+            <g fill="#ffe89a">
+              <circle cx="42" cy="126" r="2.5"/>
+              <circle cx="118" cy="146" r="2"/>
+              <circle cx="164" cy="112" r="2.5"/>
+              <circle cx="278" cy="142" r="2"/>
+              <circle cx="198" cy="154" r="2.5"/>
+            </g>
+            <g fill="#f4b8d0">
+              <circle cx="132" cy="158" r="3"/>
+              <circle cx="144" cy="151" r="3"/>
+              <circle cx="284" cy="158" r="3"/>
+            </g>
+          </g>
+          <path d="M0 160 Q90 142 170 160 T320 154 V180 H0Z" fill="#183f43"/>
+        </svg>
+        <div class="clearing-copy">
+          <div>
+            <p class="eyebrow">Premier souvenir</p>
+            <h2 id="clearing-status">Clairière endormie</h2>
+          </div>
+          <button id="restore-button" class="primary-button" type="button" disabled>Restaurer avec une Lanterne</button>
+        </div>
+      </section>
+
+      <section class="inventory-section" aria-labelledby="inventory-title">
+        <div class="section-heading">
+          <h2 id="inventory-title">Tes objets</h2>
+          <span id="merge-count">0 fusion</span>
+        </div>
+        <p class="hint">Touche deux objets identiques pour les fusionner.</p>
+        <div id="inventory" class="inventory" role="group" aria-label="Inventaire"></div>
+      </section>
+
+      <p id="message" class="message" role="status" aria-live="polite">Sélectionne deux Lueur pour créer une Braise.</p>
+
+      <footer class="footer">
+        <button id="reset-button" class="text-button" type="button">Recommencer</button>
+        <p>Aucun chrono. Aucun échec. Joue à ton rythme.</p>
+      </footer>
+    </main>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

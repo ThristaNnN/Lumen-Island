@@ -1,0 +1,14 @@
+{
+  "name": "lumen-island",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Prototype mobile-first d’un jeu cozy fantasy contemplatif",
+  "scripts": {
+    "check": "node --check src/app.js && node --check src/game.js && node --check src/storage.js && node --check sw.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
